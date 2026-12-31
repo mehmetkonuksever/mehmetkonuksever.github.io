@@ -1,0 +1,381 @@
+/* RENKLER: --isim renk kaydeder, var(--isim) kullanır */
+:root {
+  color-scheme: dark;
+  --background: #0a1022;  /* gece mavisi zemin */
+  --band: #111a35;        /* çalışmalar bölümü */
+  --footer: #070b18;      /* alt kısım */
+  --panel: #1b2750;       /* model kutusu */
+  --text: #edf1ff;        /* yazı */
+  --gold: #ffcc5c;        /* başlık ve düğmeler */
+  --purple: #3b57b8;      /* mavi gölgeler */
+  --line: #26335c;        /* ince çizgiler */
+}
+
+/* AÇIK TEMA: body'ye "light" sınıfı gelince geçerli olur */
+body.light {
+  color-scheme: light;
+  --background: #f2f5fc;
+  --band: #e3e9f8;
+  --footer: #d8e0f5;
+  --panel: #c9d4f3;
+  --text: #0d1530;
+  --gold: #2448d8;
+  --purple: #9aaeea;
+  --line: #c3cdea;
+}
+
+/* GENEL */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font: 18px/1.7 Manrope, Arial, sans-serif;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+h1,
+h2,
+.logo {
+  font-family: 'Pixelify Sans', sans-serif;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 88px);
+  margin-bottom: 24px;
+  text-shadow: 5px 5px 0 var(--purple);
+}
+
+h2 {
+  font-size: 42px;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+/* ÜST MENÜ */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+}
+
+.logo {
+  font-size: 28px;
+  color: var(--gold);
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin-left: 24px;
+}
+
+/* İKİ SÜTUNLU BÖLÜMLER */
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 72px;
+  padding-bottom: 80px;
+}
+
+/* BUTON */
+.button {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 12px 24px;
+  background: var(--gold);
+  color: var(--background);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 6px 6px 0 var(--purple);
+}
+
+/* ÇALIŞMALAR */
+.band {
+  background: var(--band);
+  padding: 72px 0;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  margin-bottom: 32px;
+  border-bottom: 8px solid var(--purple);
+  cursor: zoom-in;
+}
+
+/* YETENEK LİSTESİ */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 14px 0;
+  border-bottom: 2px solid var(--line);
+  font-weight: 700;
+}
+
+/* ALT KISIM */
+footer {
+  text-align: center;
+  padding: 72px 24px;
+  background: var(--footer);
+}
+
+/* BÜYÜTME PENCERESİ */
+dialog {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: zoom-out;
+}
+
+dialog img {
+  display: block;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+dialog::backdrop {
+  background: #0d0b1aee;
+}
+
+/* TELEFON */
+@media (max-width: 760px) {
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* TEMA DÜĞMESİ */
+#theme {
+  margin-left: 24px;
+  padding: 4px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: none;
+  border: 2px solid var(--purple);  /* kalınlık, tür, renk */
+  cursor: pointer;
+}
+
+/* BİLGİ ŞERİDİ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* üç eşit sütun */
+  gap: 16px;                              /* aralarındaki boşluk */
+  margin-bottom: 72px;
+}
+.stats div {
+  border-top: 4px solid var(--purple);
+  padding-top: 12px;
+}
+.stats b {
+  display: block;       /* açıklama alt satıra geçsin */
+  font-size: 24px;
+  color: var(--gold);
+}
+
+/* GÖRSEL ALTI YAZILARI */
+figure { margin-bottom: 32px; }
+.shot {
+  margin-bottom: 0;
+  cursor: default;      /* düz imleç */
+}
+figcaption {
+  display: flex;
+  flex-wrap: wrap;                  /* sığmazsa alta geç */
+  justify-content: space-between;   /* biri sola, biri sağa */
+  padding-top: 12px;
+}
+figcaption a { color: var(--gold); text-decoration: underline; }
+
+/* KOPYALAMA DÜĞMESİ */
+button.button {
+  border: 0;
+  margin-left: 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* BÜYÜK GÖRSEL: açılırken büyüme animasyonu */
+dialog { cursor: default; }
+dialog[open] img { animation: grow .35s ease-out; }
+@keyframes grow {
+  from { transform: scale(.85); opacity: 0; }  /* başlangıç hali */
+}
+
+/* TELEFON */
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr; }
+}
+
+/* LINKIN USTUNE IMLEC GELINCE BUYUME */
+figcaption a:hover {
+  display: inline-block;
+ color: var(--accent);
+  transform: scale(1.05);
+  transition: transform .2s ease-out;
+}
+/* Açılır başlık */
+summary {
+  display: flex;          /* ok solda, yazı sağında */
+  align-items: center;    /* aynı hizada */
+  gap: 16px;
+  margin-bottom: 28px;
+  list-style: none;       /* varsayılan oku gizle */
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary h2 {
+  margin: 0;
+}
+
+/* Piksel ok */
+summary::before {
+  content: "";
+  width: 20px;
+  height: 28px;
+  background: var(--gold);
+  clip-path: polygon(0 0, 4px 0, 4px 4px, 8px 4px, 8px 8px, 12px 8px, 12px 12px, 20px 12px, 20px 16px, 12px 16px, 12px 20px, 8px 20px, 8px 24px, 4px 24px, 4px 28px, 0 28px);
+}
+details[open] summary::before {
+  transform: rotate(90deg);  /* açılınca aşağı baksın */
+} 
+/* İki sütunlu galeri */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.gallery figure {
+  margin: 0;
+}
+
+/* Telefonda tek sütun */
+@media (max-width: 760px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* See my worksa tıklayınca başlık açılacak */
+
+/* QR kodları: en altta, yan yana */
+.qr-title {
+  margin-top: 64px;
+  font-size: 28px;
+}
+.qr-row {
+  display: flex;
+  flex-wrap: wrap;          /* sığmazsa alta geçer */
+  justify-content: center;  /* ortala */
+  gap: 28px;
+}
+.qr-row div {
+  width: 150px;             /* QR boyutu */
+  text-align: center;
+}
+.qr-row img {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+.qr-row p {
+  margin-top: 8px;
+  font-family: 'Pixelify Sans', sans-serif;  /* piksel font */
+  font-size: 17px;
+  color: var(--gold);
+}
+/* Üç sütun: About, Skills, İletişim */
+.info-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  padding-top: 72px;
+}
+.info-row h2 { font-size: 30px; }
+.info-row .button { margin: 20px 10px 0 0; }
+
+/* QR bölümü: ortada */
+.qr-section {
+  text-align: center;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+/* Dar ekranda alt alta */
+@media (max-width: 900px) {
+  .info-row { grid-template-columns: 1fr; }
+}
+/* My works yavaşça açılsın */
+details[open] .gallery {
+  animation: open-works 1.5s ease-out;
+}
+@keyframes open-works {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);  /* biraz yukarıdan insin */
+  }
+}
+
+/* Kopyalama butonları yan yana */
+.info-row .button {
+  margin: 20px 8px 0 0;
+  padding: 10px 14px;
+  font-size: 15px;
+  white-space: nowrap;  /* buton yazısı bölünmesin */
+}
+.copyright {
+  text-align: center;
+  padding: 24px;
+  font-size: 14px;
+  opacity: .7;
+  border-top: 1px solid var(--line);
+}
+
+/* FORKLIFT KUTUSU */
+.stage {
+  display: flex;
+  align-items: center;       /* dikeyde ortala */
+  min-height: 420px;         /* kutu yüksekliği */
+  background: var(--panel);
+}
+#turn {
+  width: 100%;
+  aspect-ratio: 556 / 287;   /* tek karenin oranı */
+  background-image: url("images/forklift-sprite.png");
+  background-size: 600% 1000%;  /* 6 sütun, 10 satır */
+  background-repeat: no-repeat;
+  touch-action: pan-y;       /* telefonda sayfa kayabilsin */
+}
+/* Forklift sütunu yazıdan geniş: forklift büyük görünür */
+@media (min-width: 761px) {
+  header.two-columns { grid-template-columns: 1fr 1.4fr; }
+}
+@media (max-width: 760px) {
+  .stage { min-height: 260px; }
+}
